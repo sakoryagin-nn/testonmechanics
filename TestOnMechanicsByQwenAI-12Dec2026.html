@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по механике - Общий курс физики</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation strong {
+            color: #1976D2;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .result .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn-restart {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-restart:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .question {
+                padding: 15px;
+            }
+
+            .option {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Тест по механике</h1>
+        <p class="subtitle">Общий курс физики для 1 курса</p>
+
+        <form id="quizForm">
+            <!-- Вопрос 1 -->
+            <div class="question" data-correct="2">
+                <div class="question-title">
+                    <strong>Вопрос 1. Кинематика</strong><br><br>
+                    Тело движется прямолинейно с постоянным ускорением из состояния покоя. Какой путь пройдет тело ровно за третью секунду движения, если известно, что за первую секунду оно прошло 1 метр?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1a" value="0">
+                        <label for="q1a">А) 1 м</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1b" value="1">
+                        <label for="q1b">Б) 3 м</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1c" value="2">
+                        <label for="q1c">В) 5 м</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1d" value="3">
+                        <label for="q1d">Г) 9 м</label>
+                    </div>
+                </div>
+                <div class="explanation">
+                    <strong>Пояснение:</strong> Путь при равноускоренном движении из покоя: S = at²/2. Из условия за 1-ю секунду: 1 = a·1²/2, откуда a = 2 м/с². Путь за 3-ю секунду равен разности путей за 3 секунды и за 2 секунды: S₃ = S(3) - S(2) = 2·9/2 - 2·4/2 = 9 - 4 = 5 м.
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="question" data-correct="2">
+                <div class="question-title">
+                    <strong>Вопрос 2. Динамика</strong><br><br>
+                    Брусок массой m покоится на шероховатой наклонной плоскости с углом наклона α. Коэффициент трения покоя между бруском и плоскостью равен μ. Какова величина силы трения, действующей на брусок в данный момент?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2a" value="0">
+                        <label for="q2a">А) μmg</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2b" value="1">
+                        <label for="q2b">Б) μmg·cosα</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2c" value="2">
+                        <label for="q2c">В) mg·sinα</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2d" value="3">
+                        <label for="q2d">Г) mg·cosα</label>
+                    </div>
+                </div>
+                <div class="explanation">
+                    <strong>Пояснение:</strong> Поскольку брусок покоится, на него действует сила трения покоя, которая в точности равна проекции силы тяжести на направление вдоль наклонной плоскости (по второму закону Ньютона: mg·sinα - Fтр = 0). Вариант Б (μmg·cosα) – это максимально возможная сила трения покоя, но не текущая.
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="question" data-correct="2">
+                <div class="question-title">
+                    <strong>Вопрос 3. Законы сохранения энергии</strong><br><br>
+                    Малый шарик массой m, подвешенный на нерастяжимой и невесомой нити длиной L, отклонили на угол 90° от вертикали и отпустили без начальной скорости. Какова сила натяжения нити в нижней точке траектории?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3a" value="0">
+                        <label for="q3a">А) mg</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3b" value="1">
+                        <label for="q3b">Б) 2mg</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3c" value="2">
+                        <label for="q3c">В) 3mg</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3d" value="3">
+                        <label for="q3d">Г) 4mg</label>
+                    </div>
+                </div>
+                <div class="explanation">
+                    <strong>Пояснение:</strong> По закону сохранения энергии: mgL = mv²/2, откуда v² = 2gL. В нижней точке: T - mg = mv²/L. Подставляя v², получаем: T = mg + m(2gL)/L = mg + 2mg = 3mg.
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="question" data-correct="2">
+                <div class="question-title">
+                    <strong>Вопрос 4. Закон сохранения импульса</strong><br><br>
+                    Снаряд массой 2M, летящий горизонтально со скоростью v, разрывается на два осколка равной массы M. Один осколок сразу после разрыва летит в строго обратном направлении со скоростью v. Какова скорость второго осколка?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4a" value="0">
+                        <label for="q4a">А) v</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4b" value="1">
+                        <label for="q4b">Б) 2v</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4c" value="2">
+                        <label for="q4c">В) 3v</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4d" value="3">
+                        <label for="q4d">Г) 4v</label>
+                    </div>
+                </div>
+                <div class="explanation">
+                    <strong>Пояснение:</strong> По закону сохранения импульса в проекции на направление движения: 2M·v = M·(-v) + M·v₂. Сокращаем на M: 2v = -v + v₂, откуда v₂ = 3v.
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="question" data-correct="1">
+                <div class="question-title">
+                    <strong>Вопрос 5. Вращательное движение</strong><br><br>
+                    Однородный сплошной диск и однородное тонкое кольцо одинаковой массы m и радиуса R скатываются без проскальзывания с наклонной плоскости высотой h, начиная движение из состояния покоя. Каково отношение скорости центра масс диска к скорости центра масс кольца в нижней точке плоскости (v_диск / v_кольцо)?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5a" value="0">
+                        <label for="q5a">А) 1</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5b" value="1">
+                        <label for="q5b">Б) √(4/3)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5c" value="2">
+                        <label for="q5c">В) √(3/2)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5d" value="3">
+                        <label for="q5d">Г) √2</label>
+                    </div>
+                </div>
+                <div class="explanation">
+                    <strong>Пояснение:</strong> По закону сохранения энергии: mgh = mv²/2 + Iω²/2. Учитывая ω = v/R, получаем mgh = mv²/2·(1 + I/mR²). Для диска I = mR²/2, поэтому v²_диск = 4gh/3. Для кольца I = mR², поэтому v²_кольцо = gh. Отношение: v_диск/v_кольцо = √(4/3).
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="checkAnswers()">Проверить ответы</button>
+        </form>
+
+        <div class="result" id="result">
+            <h2>Результат теста</h2>
+            <div class="score" id="score"></div>
+            <p id="message"></p>
+            <button class="btn-restart" onclick="restartQuiz()">Пройти тест заново</button>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const questions = document.querySelectorAll('.question');
+            let correctCount = 0;
+            let allAnswered = true;
+
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('input[type="radio"]:checked');
+                const correctIndex = parseInt(question.dataset.correct);
+                const explanation = question.querySelector('.explanation');
+                const options = question.querySelectorAll('.option');
+
+                // Убираем предыдущую подсветку
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+
+                if (selectedOption) {
+                    const selectedIndex = parseInt(selectedOption.value);
+                    
+                    if (selectedIndex === correctIndex) {
+                        correctCount++;
+                        selectedOption.parentElement.classList.add('correct');
+                    } else {
+                        selectedOption.parentElement.classList.add('incorrect');
+                        // Подсвечиваем правильный ответ
+                        options[correctIndex].classList.add('correct');
+                    }
+                    
+                    // Показываем пояснение
+                    explanation.classList.add('show');
+                } else {
+                    allAnswered = false;
+                    options[correctIndex].classList.add('correct');
+                    explanation.classList.add('show');
+                }
+            });
+
+            if (!allAnswered) {
+                alert('Пожалуйста, ответьте на все вопросы!');
+            }
+
+            // Показываем результат
+            const resultDiv = document.getElementById('result');
+            const scoreDiv = document.getElementById('score');
+            const messageDiv = document.getElementById('message');
+            
+            scoreDiv.textContent = `${correctCount} из 5`;
+            
+            let message = '';
+            if (correctCount === 5) {
+                message = '🎉 Отлично! Вы прекрасно знаете механику!';
+            } else if (correctCount >= 4) {
+                message = '👍 Очень хорошо! Почти идеальный результат!';
+            } else if (correctCount >= 3) {
+                message = '📚 Хороший результат, но есть над чем поработать.';
+            } else if (correctCount >= 2) {
+                message = '📖 Стоит повторить основные разделы механики.';
+            } else {
+                message = '📚 Рекомендуется внимательно изучить теоретический материал.';
+            }
+            
+            messageDiv.textContent = message;
+            resultDiv.classList.add('show');
+
+            // Прокрутка к результату
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function restartQuiz() {
+            // Сбрасываем все радиокнопки
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+
+            // Убираем подсветку
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+
+            // Скрываем пояснения
+            document.querySelectorAll('.explanation').forEach(explanation => {
+                explanation.classList.remove('show');
+            });
+
+            // Скрываем результат
+            document.getElementById('result').classList.remove('show');
+
+            // Прокрутка в начало
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
